@@ -301,7 +301,7 @@ The note I attached to this screenshot is that the dashboard is opened in the br
 
 ### Screenshot 36: Downloading the password tool
 
-![Screenshot 36](../screenshots/36-_changing_wazuh_dashboard_after_downloading_the_wazuh_password_tool_so_I_can_easly_remember_it_instead_of_the_wzuh-given_passwords.PNG)
+![Screenshot 36](../screenshots/36-_CH~1.PNG)
 
 **Commands shown:** `curl -fLO https://packages.wazuh.com/4.14/wazuh-passwords-tool.sh`, `ls -lh wazuh-passwords-tool.sh`, `sudo bash wazuh-passwords-tool.sh -u admin -p '<password>'`
 
