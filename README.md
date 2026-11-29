@@ -1,8 +1,7 @@
-<center>
 # Wazuh SOC Home Lab
 
 ![Wazuh](https://img.shields.io/badge/Wazuh-4.14-005571) ![VirtualBox](https://img.shields.io/badge/Hypervisor-VirtualBox-183A61) ![Ubuntu](https://img.shields.io/badge/Server-Ubuntu_26.04_LTS-E95420) ![Windows](https://img.shields.io/badge/Endpoint-Windows_11_Enterprise-0078D4) ![Status](https://img.shields.io/badge/Stage_1-complete-2ea043)
-</center>
+
 
 A hands-on security operations (SOC) home lab built in VirtualBox: a **Wazuh** SIEM/XDR server on Ubuntu Server, a **Windows 11 Enterprise** endpoint, and a Wazuh agent connecting the two. Every step is backed by a sanitized, annotated screenshot, every command is explained, and the write-ups say plainly what went wrong, what is inferred, and what was not captured.
 
