@@ -62,7 +62,7 @@ In an all-in-one deployment, the indexer, server, Filebeat, and dashboard all ru
 
 ### Screenshot 1: VirtualBox Manager start page
 
-![VirtualBox Manager start page](../screenshots/1-_Vbox_UI.PNG)
+![VirtualBox Manager start page](/screenshots/1-_Vbox_UI.PNG)
 
 **What you are looking at.** This is the VirtualBox Manager window on the Windows host, showing the "Get started" page. No virtual machines are listed, which is why the window offers links to create or open a VM instead of showing machine details. The toolbar at the top offers New, Open, Preferences, Import, and Export. The panel on the right is VirtualBox's notification area; its content was covered during redaction because it was stale and unrelated to this lab.
 
