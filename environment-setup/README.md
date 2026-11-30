@@ -14,7 +14,7 @@ This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with
 | Windows 11 Enterprise Evaluation VM built and placed on the same host-only network | Screenshots 38-44 |
 | Wazuh agent installed, started, and enrolled; **one active agent** | Screenshots 46-53 |
 | Snapshots taken | Screenshot 54 |
-| Sysmon 15.22 installed on the endpoint (no config file yet); Sysmon and the Wazuh agent services Running and set to Auto | Screenshots 55-59 |
+| Sysmon 15.22 installed on the endpoint (default config file); Sysmon and the Wazuh agent services Running and set to Auto | Screenshots 55-59 |
 
 ## In four screenshots
 
