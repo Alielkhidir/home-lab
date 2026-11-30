@@ -40,4 +40,31 @@ This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with
 
 | Chapter | Document | Screenshots | What it covers |
 |---|---|---|---|
-| 1 | [Building the Ubuntu server](docs/01-Ubuntu-Wazuh-Server-Setup.md) | 1-20 | VM creation, first boot, updates, baseline checks, two network
+| 1 | [Building the Ubuntu server](docs/01-Ubuntu-Wazuh-Server-Setup.md) | 1-20 | VM creation, first boot, updates, baseline checks, two network adapters |
+| 2 | [Installing Wazuh](docs/02-Wazuh-Installation-and-Dashboard-Access.md) | 21-37 | Resources, the installer (and its download problems), service checks, port forwarding, password change |
+| 3 | [The Windows endpoint and agent](docs/03-Windows-Endpoint-and-Wazuh-Agent.md) | 38-54 | Windows VM, networking, agent deployment and enrollment, snapshots |
+| 4 | [Installing Sysmon](docs/04-sysmon-installation.md) | 55-59 | Download, install, service checks |
+
+Reference material:
+
+- [Command reference](docs/Command-Reference.md): every identifiable command, with flags, purpose, and what success looks like.
+- [Screenshot index](docs/Screenshot-Index.md): all screenshots with links to the sections that explain them.
+- [Redaction log](docs/Redaction-Log.md): what was covered before publishing, and why.
+- [QC report](docs/QC-Report.md): checks performed on screenshots 1-54, problems found and fixed, and what could not be verified.
+- [Lab architecture](../docs/lab-architecture.md): what is built, what is planned, and the telemetry flow.
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Host | 130-15IKB Laptop (ideapad), Type 81H7, Model 81H7000AAD |
+| Hypervisor | Oracle VirtualBox on a Windows host |
+| Server VM `ubuntu` | Ubuntu Server 26.04.1 LTS, BIOS boot, 8192 MB RAM, 4 vCPUs, 50.73 GB dynamic disk |
+| Wazuh | 4.14 (agent package 4.14.11), all-in-one |
+| Endpoint VM `win-endpoint` | Windows 11 Enterprise Evaluation (UEFI), 8192 MB RAM, 4 vCPUs, 80 GB dynamic disk |
+| Sysmon | 15.22 on `win-endpoint`, installed without a config file (default settings) |
+| Networks | NAT per VM (each shows 10.0.2.15) plus a shared host-only network: server 192.168.56.102, endpoint 192.168.56.103 |
+
+## Security notes
+
+Several credentials appeared in the original captures and were redacted. Before treating the lab as anything more than a sandbox: change the dashboard password again, restrict the forwarded dashboard port to 127.0.0.1 (or remove it), and keep snapshot files private, because an online snapshot includes the VM's memory. Details are in each chapter's security notes.
