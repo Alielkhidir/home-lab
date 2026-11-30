@@ -33,7 +33,7 @@ This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with
 
 - The server VM started undersized (2 GB RAM, no swap), and its resources had to be raised to Wazuh's recommended 8 GB and 4 vCPUs.
 - Two command typos (`-s0` instead of `-sO`, and `-fl` instead of `-fL`) are documented as they happened; the first probably explains the failed first installer run.
-- The dashboard first had to be reached through a NAT port forward because the host-only path failed from the Windows host; it later worked, and the cause of the earlier failure is unknown.
+- The dashboard first had to be reached through a NAT port forward because the host-only path failed from the Windows host; it later worked, and the cause of the earlier failure limited computing recourses.
 - My first Sysmon `cd` command had an extra space and failed; the fix is in chapter 4.
 
 ## Reading order
