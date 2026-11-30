@@ -2,19 +2,34 @@
 
 This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with the Wazuh agent, and Sysmon on the endpoint. It ends with the dashboard showing one active agent and Sysmon installed.
 
-## Result
+## Environment
 
-| Outcome | Evidence |
+| Item | Value |
 |---|---|
-| Ubuntu Server 26.04.1 LTS VM built, updated, and networked (NAT + host-only) | Screenshots 1-20 |
-| VM sized to Wazuh's recommendation: 8 GB RAM, 4 vCPUs, 50 GB disk | Screenshots 22, 24, 25 |
-| Wazuh 4.14 installed all-in-one (indexer, server, Filebeat, dashboard) | Screenshots 27, 28, 29 |
-| Services enabled at boot | Screenshot 30 |
-| Dashboard reachable from the Windows host | Screenshots 31-33, 53 |
-| Windows 11 Enterprise Evaluation VM built and placed on the same host-only network | Screenshots 38-44 |
-| Wazuh agent installed, started, and enrolled; **one active agent** | Screenshots 46-53 |
-| Snapshots taken | Screenshot 54 |
-| Sysmon 15.22 installed on the endpoint (default settings); Sysmon and the Wazuh agent services Running and set to Auto | Screenshots 55-59 |
+| Host | 130-15IKB Laptop (ideapad), Type 81H7, Model 81H7000AAD |
+| Hypervisor | Oracle VirtualBox on a Windows host |
+| Server VM `ubuntu` | Ubuntu Server 26.04.1 LTS, BIOS boot, 8192 MB RAM, 4 vCPUs, 50.73 GB dynamic disk |
+| Wazuh | 4.14 (agent package 4.14.11), all-in-one |
+| Endpoint VM `win-endpoint` | Windows 11 Enterprise Evaluation (UEFI), 8192 MB RAM, 4 vCPUs, 80 GB dynamic disk |
+| Sysmon | 15.22 on `win-endpoint`, installed without a config file (default settings) |
+| Networks | NAT per VM (each shows 10.0.2.15) plus a shared host-only network: server 192.168.56.102, endpoint 192.168.56.103 |
+
+## What was built
+
+| Chapter | What was built | Screenshots |
+|---|---|---|
+| [1. Ubuntu server](docs/01-Ubuntu-Wazuh-Server-Setup.md) | Ubuntu Server 26.04.1 LTS VM built, updated, and networked (NAT + host-only) | 1-20 |
+| [2. Installing Wazuh](docs/02-Wazuh-Installation-and-Dashboard-Access.md) | VM sized to Wazuh's recommendation: 8 GB RAM, 4 vCPUs, 50 GB disk (22, 24, 25); Wazuh 4.14 installed all-in-one (27-29); services enabled at boot (30); dashboard reachable from the Windows host (31-33, 53) | 21-37 |
+| [3. Windows endpoint and agent](docs/03-Windows-Endpoint-and-Wazuh-Agent.md) | Windows 11 Enterprise Evaluation VM on the same host-only network (38-44); Wazuh agent installed, started, and enrolled, **one active agent** (46-53); snapshots taken (54) | 38-54 |
+| [4. Sysmon](docs/04-sysmon-installation.md) | Sysmon 15.22 installed (default settings); Sysmon and the Wazuh agent services Running and set to Auto | 55-59 |
+
+Reference material:
+
+- [Command reference](docs/Command-Reference.md): every identifiable command, with flags, purpose, and what success looks like.
+- [Screenshot index](docs/Screenshot-Index.md): all screenshots with links to the sections that explain them.
+- [Redaction log](docs/Redaction-Log.md): what was covered before publishing, and why.
+- [QC report](docs/QC-Report.md): checks performed on screenshots 1-54, problems found and fixed, and what could not be verified.
+- [Lab architecture](../docs/lab-architecture.md): what is built, what is planned, and the telemetry flow.
 
 ## In four screenshots
 
@@ -35,35 +50,6 @@ This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with
 - Two command typos (`-s0` instead of `-sO`, and `-fl` instead of `-fL`) are documented as they happened; the first probably explains the failed first installer run.
 - The dashboard first had to be reached through a NAT port forward because the host-only path failed from the Windows host; it later worked, and the cause of the earlier failure is unknown (possibly the VM's limited resources at that time).
 - My first Sysmon `cd` command had an extra space and failed; the fix is in chapter 4.
-
-## Reading order
-
-| Chapter | Document | Screenshots | What it covers |
-|---|---|---|---|
-| 1 | [Building the Ubuntu server](docs/01-Ubuntu-Wazuh-Server-Setup.md) | 1-20 | VM creation, first boot, updates, baseline checks, two network adapters |
-| 2 | [Installing Wazuh](docs/02-Wazuh-Installation-and-Dashboard-Access.md) | 21-37 | Resources, the installer (and its download problems), service checks, port forwarding, password change |
-| 3 | [The Windows endpoint and agent](docs/03-Windows-Endpoint-and-Wazuh-Agent.md) | 38-54 | Windows VM, networking, agent deployment and enrollment, snapshots |
-| 4 | [Installing Sysmon](docs/04-sysmon-installation.md) | 55-59 | Download, install, service checks |
-
-Reference material:
-
-- [Command reference](docs/Command-Reference.md): every identifiable command, with flags, purpose, and what success looks like.
-- [Screenshot index](docs/Screenshot-Index.md): all screenshots with links to the sections that explain them.
-- [Redaction log](docs/Redaction-Log.md): what was covered before publishing, and why.
-- [QC report](docs/QC-Report.md): checks performed on screenshots 1-54, problems found and fixed, and what could not be verified.
-- [Lab architecture](../docs/lab-architecture.md): what is built, what is planned, and the telemetry flow.
-
-## Environment
-
-| Item | Value |
-|---|---|
-| Host | 130-15IKB Laptop (ideapad), Type 81H7, Model 81H7000AAD |
-| Hypervisor | Oracle VirtualBox on a Windows host |
-| Server VM `ubuntu` | Ubuntu Server 26.04.1 LTS, BIOS boot, 8192 MB RAM, 4 vCPUs, 50.73 GB dynamic disk |
-| Wazuh | 4.14 (agent package 4.14.11), all-in-one |
-| Endpoint VM `win-endpoint` | Windows 11 Enterprise Evaluation (UEFI), 8192 MB RAM, 4 vCPUs, 80 GB dynamic disk |
-| Sysmon | 15.22 on `win-endpoint`, installed without a config file (default settings) |
-| Networks | NAT per VM (each shows 10.0.2.15) plus a shared host-only network: server 192.168.56.102, endpoint 192.168.56.103 |
 
 ## Security notes
 
