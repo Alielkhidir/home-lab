@@ -172,4 +172,109 @@ Wazuh is an open-source security monitoring platform. Agents on endpoints send e
 
 **What it shows.** `timedatectl` reports local, UTC and RTC time of Fri 2026-11-27 about 19:57 UTC, zone `Etc/UTC (UTC, +0000)`, **System clock synchronized: yes**, **NTP service: active** and **RTC in local TZ: no** (the hardware clock holds UTC, which is recommended on Linux). `shutdown` prints "Shutdown scheduled for Fri 2026-11-27 20:02:46 UTC, use 'shutdown -c' to cancel." Then `shutdown now` is typed, with no output shown. **My mistake:** the file name says I forgot to configure networking first and had to power off. VirtualBox only lets you enable an extra adapter while the VM is off. A plain `shutdown` schedules the shutdown after a short default delay (I did not verify the exact delay), and `shutdown now` makes it immediate.
 
-**Why it matters.** Accurate, consistent time is foundational for a SIEM: alerts from different machines
+**Why it matters.** Accurate, consistent time is foundational for a SIEM: alerts from different machines only form one timeline if their clocks agree, which matters for incident reconstruction and for correlating Windows events later. Using UTC across the lab avoids time-zone ambiguity.
+
+---
+
+## Part E: Network configuration (screenshots 15-20)
+
+### Screenshot 15: Back in VirtualBox Manager, opening Settings
+
+![VirtualBox Manager, VM powered off](../screenshots/15-_back_to_vbox_-_right_click_on_the_machine_then_settings.PNG)
+
+**What it shows.** The VM, now named `ubuntu`, is **Powered Off** with only "Current State" under Snapshots, and the **Settings** button is highlighted. The notification area is covered. Settings edits the VM's configuration; network adapters can only be changed while it is off, which is why the shutdown in screenshot 14 came first.
+
+**Why it matters.** The VM was `Ubuntu Server` in screenshot 6 and is `ubuntu` here. I renamed it in between, and the moment and method were not captured, so I note it to avoid a reader suspecting two machines.
+
+---
+
+### Screenshot 16: Adapter 1, NAT
+
+![Adapter 1 settings](../screenshots/16-_in_settings_we_go_to_network_and_the_adapter_1_settings_should_be_like_this.PNG)
+
+**What it shows.** Adapter 1 is enabled and **Attached to** **NAT**, type Intel PRO/1000 MT Desktop (82540EM), with the cable connected and the MAC covered. A **Port Forwarding** button is visible, but its rules are not opened. NAT makes VirtualBox act like a small home router: the guest gets a private address (10.0.2.15), a gateway (10.0.2.2) and DNS, and outbound traffic is translated. Connections from the host or outside into the guest are blocked unless a port forwarding rule allows them. The guest's IPv6 interface ID derives from the MAC, which is why it was redacted too.
+
+**Why it matters.** NAT gives the Wazuh host internet access for packages and installers without exposing it to other networks. The cost is that the host cannot reach the dashboard through it without port forwarding, which I later used (chapter 2, screenshots 31 and 32). Knowing which traffic direction each network mode allows is essential for segmentation.
+
+---
+
+### Screenshot 17: Adapter 2, Host-only
+
+![Adapter 2 settings](../screenshots/17-_adapter_2_setting_should_be_like_this_-_i_did_that_in_the_adapter2_tap_next_to_adapter_1_tab.PNG)
+
+**What it shows.** Adapter 2 is enabled, **Attached to: Host-only Adapter** ("VirtualBox Host-Only Ethernet Adapter"), type Intel PRO/1000 MT Desktop, **Promiscuous Mode: Deny**, cable connected, MAC covered. A host-only network is a private virtual network that connects the VMs and the host and has no route to the internet. "Deny" means the adapter only receives traffic addressed to it, the safe default. VirtualBox usually runs DHCP on this network in 192.168.56.0/24.
+
+**Why it matters.** This is the segment for talking to other lab machines. The Windows VM's Wazuh agent will reach the server on TCP 1514 (events) and 1515 (enrollment), and the API uses 55000, all contained inside the lab like a management network. At this point the adapter is only *configured*: a ping from my Windows host failed in later testing. The working path is shown in chapter 3 (screenshots 45 to 53).
+
+---
+
+### Screenshot 18: Booting again and verifying the interfaces
+
+![ip -br a with two interfaces](../screenshots/18-_launching_the_ubuntu_machine_again_to_check_for_the_updated_network_settings_by_the_command_ip_-br_a.PNG)
+
+**Command shown:** `ip -br a`
+
+**What it shows.** A fresh login stamped Fri Nov 27 08:09:13 PM UTC 2026 with "0 updates can be applied immediately", which confirms the upgrade completed. Three interfaces are listed: `lo`, `enp0s3` (UP, 10.0.2.15/24, metric 100) and a **new `enp0s8`** (UP, **192.168.56.102/24**, metric 1024), with the IPv6 columns covered. Ubuntu detected the second card on this boot, in PCI slot 8. The address is inside the host-only subnet from screenshot 17; how it was assigned is not shown, most likely VirtualBox's host-only DHCP, but I did not verify that. Lower metric wins, so `enp0s3` is preferred. The login banner lists only the primary interface's addresses.
+
+**Why it matters.** The VM is now a two-network host: internet through NAT, a private lab segment through host-only. Checking the result with a read-only command beats assuming it worked: a server with a down or wrong-subnet interface can run for weeks receiving nothing.
+
+---
+
+### Screenshot 19: Testing outbound connectivity
+
+![ping to 8.8.8.8](../screenshots/19-_checking_connectivity_bu_ping_command.PNG)
+
+**Command shown:** `ping -c 4 8.8.8.8`
+
+**What it shows.** Four replies from 8.8.8.8 at about 41 to 56 ms, TTL 117, "4 packets transmitted, 4 received, 0% packet loss", average about 47.7 ms. `ping` sends ICMP echo requests; `-c 4` stops after four, where Linux ping otherwise runs until interrupted. 8.8.8.8 is Google's public DNS resolver. Because the target is an IP address, this tests *routing* only, not name resolution (screenshot 9 already proved that), and it does not test whether the host or other VMs can reach this VM. TTL 117 means the packets crossed routers, which is normal for an internet destination.
+
+**Why it matters.** Troubleshooting is layered: interface, then gateway, then wider network, then names. A clean ping is a good start before downloading the Wazuh installer, and being precise about what a test proves ("routing works", not "everything works") is a useful habit.
+
+---
+
+### Screenshot 20: Reading the routing table
+
+![ip route](../screenshots/20-_verifying_network_routing.PNG)
+
+**Command shown:** `ip route`
+
+**What it shows.** The kernel routing table:
+
+- `default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100`: the default route.
+- `10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100`: the attached NAT network.
+- `10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100`: a route to the NAT gateway.
+- `192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.102 metric 1024`: the attached host-only network.
+- One more DHCP-learned host route through the NAT gateway, covered because it appears to belong to my real network (my inference, unverified).
+
+A specific route wins, and everything else uses the default. The only default route points to the NAT gateway on `enp0s3`, while `enp0s8` has a route only for its own subnet. `proto dhcp` marks routes learned from DHCP, and `proto kernel` marks routes added automatically when an interface got its address.
+
+**Why it matters.** This table is a compact map of the lab's data paths: internet traffic leaves through NAT, and lab traffic stays on the host-only network, exactly the separation the next chapters need. Unexpected routes or traffic leaving through the wrong interface are things a SOC analyst learns to notice.
+
+---
+
+## Work done but not captured in screenshots 1-20
+
+None of the following appears in these screenshots, so the chapter is not a complete record.
+
+- Installing VirtualBox on the Windows host, and downloading the Ubuntu ISO to D: (screenshot 2 shows only its path).
+- Hardware virtualization being available and enabled on the host. I did not capture how I verified it.
+- The host-only network from screenshot 17 already existing. I did not capture how it was created, so I do not say whether VirtualBox or I created it.
+- The automatic Ubuntu installation (partitioning, installing, creating the first account and host name), which finished before screenshot 6.
+- The renames: `vboxuser` and `Ubuntuerver` became `ubuntu` (screenshots 3, 8, 12), and the VM became `ubuntu` (6, 15). The method is not captured.
+- The end of the upgrade (screenshot 11 stops at 99%). Screenshot 18's "0 updates" is the evidence it finished.
+- The result of `shutdown now`, saving each adapter in Settings, restarting the VM, and logging in again.
+
+## Timeline from the screenshots
+
+| Time (UTC, 27 Nov 2026) | Event | Screenshot |
+|---|---|---|
+| 19:36:57 | First login banner | 8 |
+| 19:57:55 | `timedatectl`, shortly before the shutdown | 14 |
+| 20:02:46 | Time the shutdown was scheduled for | 14 |
+| 20:09:13 | Second login, after the network change | 18 |
+
+## Project status
+
+**Completed in this chapter:** an Ubuntu Server 26.04.1 LTS VM, installed, booted, updated, inspected, and given two network adapters (NAT and host-only), with outbound connectivity and routing verified from inside the guest.
+
+**Next:** [chapter 2](02-Wazuh-Installation-and-Dashboard-Access.md) raises the VM's resources and installs Wazuh.
