@@ -1,6 +1,6 @@
 # Environment Setup, Chapter 2: Installing Wazuh and Reaching the Dashboard
 
-> **Environment setup, chapter 2 of 3.** Previous: [Chapter 1, the Ubuntu server](01-Ubuntu-Wazuh-Server-Setup.md) · Next: [Chapter 3, the Windows endpoint](03-Windows-Endpoint-and-Wazuh-Agent.md) · [Stage overview](../README.md)
+> **Environment setup, chapter 2 of 4.** Previous: [Chapter 1, the Ubuntu server](01-Ubuntu-Wazuh-Server-Setup.md) · Next: [Chapter 3, the Windows endpoint](03-Windows-Endpoint-and-Wazuh-Agent.md) · [Environment setup overview](../README.md)
 
 This document continues [`01-Ubuntu-Wazuh-Server-Setup.md`](01-Ubuntu-Wazuh-Server-Setup.md). The first document built the Ubuntu Server VM and its two network adapters (screenshots 1 to 20). This one covers screenshots 21 to 37: preparing the VM, giving it the resources Wazuh recommends, installing Wazuh with the installation assistant, checking that its services run, reaching the dashboard from my Windows host, and replacing the generated administrator password.
 
