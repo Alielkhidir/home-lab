@@ -1,8 +1,8 @@
 # Command Reference
 
-Every terminal command that is identifiable in screenshots 1 to 54, grouped by purpose. Each entry gives what the command does, what its flags mean, why it was run at that point, and what a successful result looks like. Where a command is only partly visible or its exact text cannot be confirmed, it says so. Passwords are shown as `<password>`.
+Every terminal command that is identifiable in screenshots 1 to 59, grouped by purpose. Each entry gives what the command does, what its flags mean, why it was run at that point, and what a successful result looks like. Where a command is only partly visible or its exact text cannot be confirmed, it says so. Passwords are shown as `<password>`.
 
-Screenshot numbers refer to files in `../screenshots/`. Context for each command is in [`01-Ubuntu-Wazuh-Server-Setup.md`](01-Ubuntu-Wazuh-Server-Setup.md) (screenshots 1-20) and [`02-Wazuh-Installation-and-Dashboard-Access.md`](02-Wazuh-Installation-and-Dashboard-Access.md) (screenshots 21-37), and [`03-Windows-Endpoint-and-Wazuh-Agent.md`](03-Windows-Endpoint-and-Wazuh-Agent.md) (screenshots 38-54).
+Screenshot numbers refer to files in `../screenshots/`. Context for each command is in [`01-Ubuntu-Wazuh-Server-Setup.md`](01-Ubuntu-Wazuh-Server-Setup.md) (screenshots 1-20) and [`02-Wazuh-Installation-and-Dashboard-Access.md`](02-Wazuh-Installation-and-Dashboard-Access.md) (screenshots 21-37), and [`03-Windows-Endpoint-and-Wazuh-Agent.md`](03-Windows-Endpoint-and-Wazuh-Agent.md) (screenshots 38-54), and [`04-sysmon-installation.md`](04-sysmon-installation.md) (screenshots 55-59).
 
 ## Contents
 
@@ -193,9 +193,28 @@ These run in Windows PowerShell on the `win-endpoint` VM.
 ### `;` between commands (screenshots 49, 52)
 - In PowerShell, a semicolon runs the commands one after another on the same line, so the installation command and the download are issued together.
 
+### `cd C:\Sysmon` (screenshot 58)
+- **What it does:** Changes the current folder. `cd` is an alias for PowerShell's `Set-Location`.
+- **Why here:** To move into the folder where Sysmon was extracted, so the next command can run `.\Sysmon64.exe`.
+- **Success looks like:** The prompt changes from `PS C:\WINDOWS\system32>` to `PS C:\Sysmon>`.
+- **Failed attempt:** `cd C:\ Sysmon` (with a space) fails with "A positional parameter cannot be found that accepts argument 'Sysmon'", because the space splits the path into two arguments.
+
+### `.\Sysmon64.exe -accepteula -i` (screenshot 58)
+- **What it does:** Runs the 64-bit Sysmon program from the current folder and installs it as a service with its driver.
+- **Flags:** `-accepteula` accepts the Sysinternals license agreement without a dialog; `-i` installs Sysmon. No configuration file is given, so Sysmon uses its built-in default settings.
+- **Why here:** To put the monitoring tool on the endpoint. It needs an Administrator PowerShell.
+- **Success looks like:** The version banner, then "Sysmon64 installed.", "SysmonDrv installed.", "Starting SysmonDrv.", "SysmonDrv started.", "Starting Sysmon64..", and "Sysmon64 started."
+
+### `Get-CimInstance Win32_Service -Filter "<condition>" | Select-Object Name, State, StartMode` (screenshot 59)
+- **What it does:** Lists Windows services that match the condition and shows three columns for each.
+- **Parts:** `-Filter` takes a query. `Name='WazuhSvc'` matches one exact name, and `Name LIKE '%Sysmon%'` matches any name containing "Sysmon" (`%` is the wildcard). `Select-Object Name, State, StartMode` keeps the name, whether it is running, and how it starts.
+- **Why here:** To confirm that the Wazuh agent and Sysmon are running and will start by themselves after a restart.
+- **Success looks like:** `WazuhSvc` and `Sysmon64`, each with State `Running` and StartMode `Auto`. `SysmonDrv` is a driver and does not appear in a service query.
+
 ## 9. Concepts used across commands
 
 - **Pipes (`|`)** connect one command's output to the next command's input. In `nproc | free -h | df -h` (screenshot 13) and `free -h | nproc | df -h /` (screenshot 22), the first two commands do not read input, so only the last prints. Separate commands with `;` to run them independently.
 - **`sudo`** runs one command with administrator rights. It asks for the user's password the first time and caches it briefly.
 - **`./script.sh`** means "the file in the current directory". If the file is missing, the error is "No such file or directory".
 - **Exit behaviour of `curl -f`:** with `-f`, an HTTP error produces a failure instead of saving the error page.
+- **PowerShell pipe (`|`)** passes objects, not text, from one command to the next. In screenshot 59, `Select-Object` receives the service objects from `Get-CimInstance` and keeps only three of their properties.
