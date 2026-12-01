@@ -1,4 +1,4 @@
-# Redaction Log (Screenshots 1-54)
+# Redaction Log (Screenshots 1-59)
 
 Method: solid opaque bars drawn over the affected pixels (no blur, so nothing is recoverable). The originals are kept privately and unmodified. Enhanced copies keep the original filenames.
 
@@ -23,9 +23,12 @@ Method: solid opaque bars drawn over the affected pixels (no blur, so nothing is
 | 43 | MAC Address field value | Hardware identifier. |
 | 44 | IPv6 interface identifiers on both machines (Ubuntu banner and `ip -br a`; Windows `IPv6 Address`, `Temporary IPv6 Address`, and both link-local addresses) | Derived from MAC addresses or persistent per-machine identifiers. IPv4 addresses stay visible. |
 | 53 | Personal browser tabs (including an e-mail address) and the bookmarks bar | Personal information. The address bar with the host-only address stays visible. |
+| 55 | Microsoft account avatar in the browser toolbar; the session part of the Bing search address; the weather widget | Personal account image, a search-session identifier, and approximate location. |
+| 56 | Microsoft account avatar in the browser toolbar; the weather widget | Personal account image and approximate location. |
+| 57, 58, 59 | The weather widget on the taskbar | Approximate location. |
 
 ## Intentionally left visible
-`10.0.2.15`, `10.0.2.2`, `192.168.56.102`, `8.8.8.8` (VirtualBox defaults, a lab address and a public DNS service), the fixed IPv6 prefix `fd17:625c:f037:2::`, user and host names, `C:\Users\User` and `D:\` paths, and the `eg.archive.ubuntu.com` mirror name in 9 and 10, the public CloudFront response headers in 26 (including a CDN edge-location code), systemd service invocation IDs in 29, and the "Activate Windows" watermark in 33 to 35, the host-only address 192.168.56.103 and the NAT address of the Windows VM in 44, the Windows taskbar clock, the weather widget, and the browser profile icon in the Windows VM (45 to 52).
+`10.0.2.15`, `10.0.2.2`, `192.168.56.102`, `8.8.8.8` (VirtualBox defaults, a lab address and a public DNS service), the fixed IPv6 prefix `fd17:625c:f037:2::`, user and host names, `C:\Users\User` and `D:\` paths, and the `eg.archive.ubuntu.com` mirror name in 9 and 10, the public CloudFront response headers in 26 (including a CDN edge-location code), systemd service invocation IDs in 29, and the "Activate Windows" watermark in 33 to 35, the host-only address 192.168.56.103 and the NAT address of the Windows VM in 44, the Windows taskbar clock, the weather widget, and the browser profile icon in the Windows VM (45 to 52). In 55 to 59 the weather widget and the account avatar are covered, and the VM title (`win-endpoint`), the taskbar clock, and the `C:\Sysmon` paths stay visible.
 
 ## Annotation convention
-Blue frames and numbered badges mark items on the screenshot. Explanations sit in a caption strip added below the image, so no original content is covered. Screenshots 6 and 7 carry no annotations. In screenshots 21 to 37, images with text running to the right edge also get a thin dark gutter on the right to hold the badges. Otherwise image width is unchanged; annotated images are taller by the height of the caption strip.
+Blue frames and numbered badges mark items on the screenshot. Explanations sit in a caption strip added below the image, so no original content is covered. Screenshots 6 and 7 carry no annotations. In screenshots 21 to 37, images with text running to the right edge also get a thin dark gutter on the right to hold the badges. Otherwise image width is unchanged; annotated images are taller by the height of the caption strip. Screenshots 55 to 59 follow the same convention and carry a thin dark gutter on the right for the badges.
