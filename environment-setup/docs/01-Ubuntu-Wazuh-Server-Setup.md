@@ -1,6 +1,6 @@
 # Environment Setup, Chapter 1: Building the Ubuntu Server Host for a Wazuh Home Lab
 
-> **Environment setup, chapter 1 of 3.** Next: [Chapter 2, installing Wazuh](02-Wazuh-Installation-and-Dashboard-Access.md) · [Stage overview](../README.md)
+> **Environment setup, chapter 1 of 4.** Next: [Chapter 2, installing Wazuh](02-Wazuh-Installation-and-Dashboard-Access.md) · [Environment setup overview](../README.md)
 
 This document walks through, screenshot by screenshot, how I built the virtual machine that hosts my Wazuh security monitoring server. It covers VM creation in VirtualBox, the first boot of Ubuntu Server, system updates, baseline inspection, and network configuration. Every screenshot is explained at three levels: what is visible, what is happening technically, and why it matters in a security operations (SOC) context. A dedicated section near the end lists the work that was done but is **not** visible in these screenshots, so that nothing in this write-up is overstated.
 
