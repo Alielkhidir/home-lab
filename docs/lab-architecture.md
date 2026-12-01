@@ -1,6 +1,6 @@
 # Lab Architecture
 
-This document describes the lab as it exists after stage 1 (environment setup) and the components still planned. Nothing planned is presented as built. Information marked "documentation" comes from Wazuh's published defaults and is not visible in a screenshot.
+This document describes the lab as it exists after the environment setup (chapters 1 to 4) and the components still planned. Nothing planned is presented as built. Information marked "documentation" comes from Wazuh's published defaults and is not visible in a screenshot.
 
 ## Currently implemented
 
@@ -16,6 +16,7 @@ This document describes the lab as it exists after stage 1 (environment setup) a
 | Wazuh agent | Version 4.14.11, agent name `win-endpoint-agent`, manager address 192.168.56.102, service `Wazuh` started | Screenshots 49, 52 |
 | Agent connection | One active agent, none disconnected | Screenshot 53 |
 | Snapshots | `ubuntu` has Snapshot 1; `win-endpoint` snapshot was at 61% in the capture | Screenshot 54 |
+| Sysmon | Version 15.22 installed on `win-endpoint` with default settings (no configuration file); `SysmonDrv` and `Sysmon64` started; `Sysmon64` set to start automatically | Environment setup chapter 4, screenshots 58 and 59 |
 
 Both VMs show the same NAT address (10.0.2.15). That is expected: VirtualBox gives each VM its own isolated NAT network, so the NAT adapters cannot reach each other. VM-to-VM traffic uses the host-only network.
 
@@ -49,17 +50,16 @@ Both VMs show the same NAT address (10.0.2.15). That is expected: VirtualBox giv
 
 | Component | Purpose | Status |
 |---|---|---|
-| Sysmon on the Windows VM | Detailed process, network, and file telemetry | **Not started** |
-| Sysmon configuration | Choose which events are generated | **Not started** |
+| Sysmon configuration | Choose which events are generated (Sysmon currently runs on default settings) | **Not started** |
 | Collection of the Sysmon event channel by the agent | Sends Sysmon events to the server | **Not started** |
 | Verification in the dashboard | Confirm Windows and Sysmon events appear | **Not started** |
 
 ### Expected telemetry flow
 
-The agent connection exists today. The Sysmon part of this flow is planned and is not operational.
+The agent connection exists today. Sysmon is installed, but collecting its events with the agent is planned and not operational.
 
 ```
- Sysmon (planned) ─► Windows Event Log ─► Wazuh agent ─► manager ─► rules/analysis ─► alert
+ Sysmon (installed) ─► Windows Event Log ─► Wazuh agent ─► manager ─► rules/analysis ─► alert
                                                                                         │
                                                        Filebeat ◄───────────────────────┘
                                                           │
