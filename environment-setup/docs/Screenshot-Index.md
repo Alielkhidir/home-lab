@@ -1,8 +1,8 @@
 # Screenshot Index
 
-All 54 screenshots, in their original chronological order. File names are exactly as captured (including their original spelling). Each name links to the enhanced (redacted and annotated) copy; the untouched originals are kept privately and are not part of this repository.
+All 59 screenshots, in their original chronological order. File names are exactly as captured (including their original spelling). Each name links to the enhanced (redacted and annotated) copy; the untouched originals are kept privately and are not part of this repository.
 
-Documentation 01 covers screenshots 1-20, documentation 02 covers 21-37, and documentation 03 covers 38-54.
+Documentation 01 covers screenshots 1-20, documentation 02 covers 21-37, documentation 03 covers 38-54, and documentation 04 covers 55-59.
 
 | # | File name | Description | Documentation |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Documentation 01 covers screenshots 1-20, documentation 02 covers 21-37, and doc
 | 33 | [`33-_now_wazuh_dashboard_is_launched_in_my_basic_browser_not_my_vms_using_port_forwarding_instead_of__host-only_route.PNG`](../screenshots/33-_now_wazuh_dashboard_is_launched_in_my_basic_browser_not_my_vms_using_port_forwarding_instead_of__host-only_route.PNG) | Wazuh login page at localhost:8443 | [02 / The dashboard login page](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-33-the-dashboard-login-page) |
 | 34 | [`34-_now_reseting_the_wazuh_password_that_it_gave_to_me_to_a_one_I_can_easly_use.PNG`](../screenshots/34-_now_reseting_the_wazuh_password_that_it_gave_to_me_to_a_one_I_can_easly_use.PNG) | Dashboard Reset password dialog (fields redacted) | [02 / The Reset password dialog](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-34-the-reset-password-dialog) |
 | 35 | [`35-_an_errorn_accures_I_acn_t_change_the_password_through_the_browser_so_I_need_to_change_it_throuhg_wazuh_server_terminal.PNG`](../screenshots/35-_an_errorn_accures_I_acn_t_change_the_password_through_the_browser_so_I_need_to_change_it_throuhg_wazuh_server_terminal.PNG) | Error: Resource 'admin' is reserved | [02 / "Resource 'admin' is reserved"](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-35-resource-admin-is-reserved) |
-| 36 | [`36-_changing_wazuh_dashboard_after_downloading_the_wazuh_password_tool_so_I_can_easly_remember_it_instead_of_the_wzuh-given_passwords.PNG`](../screenshots/36-_changing_wazuh_dashboard_after_downloading_the_wazuh_password_tool_so_I_can_easly_remember_it_instead_of_the_wzuh-given_passwords.PNG) | Downloading the password tool and starting it (password redacted) | [02 / Downloading the password tool](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-36-downloading-the-password-tool) |
+| 36 | [`36-_CH~1.PNG`](../screenshots/36-_CH~1.PNG) | Downloading the password tool and starting it (password redacted) | [02 / Downloading the password tool](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-36-downloading-the-password-tool) |
 | 37 | [`37-_password_changes_successfully.PNG`](../screenshots/37-_password_changes_successfully.PNG) | Password changed successfully | [02 / Password changed successfully](02-Wazuh-Installation-and-Dashboard-Access.md#screenshot-37-password-changed-successfully) |
 | 38 | [`38-_now_we_start_installing_the_windows_vm_-_picking_the_iso_and_set_configuarations.PNG`](../screenshots/38-_now_we_start_installing_the_windows_vm_-_picking_the_iso_and_set_configuarations.PNG) | New VM wizard: win-endpoint, Windows 11 Enterprise Evaluation ISO | [03 / Naming the VM and choosing the Windows ISO](03-Windows-Endpoint-and-Wazuh-Agent.md#screenshot-38-naming-the-vm-and-choosing-the-windows-iso) |
 | 39 | [`39-_continueing_configurations.PNG`](../screenshots/39-_continueing_configurations.PNG) | Unattended install: user and host name (password redacted) | [03 / Unattended installation account settings](03-Windows-Endpoint-and-Wazuh-Agent.md#screenshot-39-unattended-installation-account-settings) |
@@ -60,9 +60,15 @@ Documentation 01 covers screenshots 1-20, documentation 02 covers 21-37, and doc
 | 52 | [`52-THE_1.PNG`](../screenshots/52-THE_1.PNG) | Administrator PowerShell: Wazuh service started successfully | [03 / The agent service starts](03-Windows-Endpoint-and-Wazuh-Agent.md#screenshot-52-the-agent-service-starts) |
 | 53 | [`53-_here_is_the_dashboard_in_my_host_main_system_showing_the_agent_is_installed_well.PNG`](../screenshots/53-_here_is_the_dashboard_in_my_host_main_system_showing_the_agent_is_installed_well.PNG) | Dashboard on the Windows host: Active (1) agent | [03 / One active agent](03-Windows-Endpoint-and-Wazuh-Agent.md#screenshot-53-one-active-agent) |
 | 54 | [`54-_now_after_we_done_all_that_we_should_take_a_snapshot_so_we_save_our_progress_if_anything_happend.PNG`](../screenshots/54-_now_after_we_done_all_that_we_should_take_a_snapshot_so_we_save_our_progress_if_anything_happend.PNG) | VirtualBox snapshots of both VMs | [03 / Snapshots of both VMs](03-Windows-Endpoint-and-Wazuh-Agent.md#screenshot-54-snapshots-of-both-vms) |
+| 55 | [`55-_search-sysmon-microsoft-learn.png`](../screenshots/55-_search-sysmon-microsoft-learn.png) | Bing search for Sysmon with the Microsoft Learn result | [04 / Searching for the official Sysmon page](04-sysmon-installation.md#screenshot-55-searching-for-the-official-sysmon-page) |
+| 56 | [`56_-sysmon-download-page.png`](../screenshots/56_-sysmon-download-page.png) | Microsoft Learn Sysmon page with the Download Sysmon (2.8 MB) link | [04 / The Microsoft Learn download page](04-sysmon-installation.md#screenshot-56-the-microsoft-learn-download-page) |
+| 57 | [`57_-extract-to-c-sysmon.png`](../screenshots/57_-extract-to-c-sysmon.png) | File Explorer: the extracted Sysmon folder under C:\ | [04 / The Sysmon folder on the C: drive](04-sysmon-installation.md#screenshot-57-the-sysmon-folder-on-the-c-drive) |
+| 58 | [`58_-install-sysmon-powershell.png`](../screenshots/58_-install-sysmon-powershell.png) | Administrator PowerShell: failed cd, then Sysmon64.exe -accepteula -i; installed and started | [04 / Installing Sysmon from an elevated PowerShell](04-sysmon-installation.md#screenshot-58-installing-sysmon-from-an-elevated-powershell) |
+| 59 | [`59_-verify-services-running.png`](../screenshots/59_-verify-services-running.png) | Get-CimInstance: WazuhSvc and Sysmon64 Running, StartMode Auto | [04 / Checking that both services run and start automatically](04-sysmon-installation.md#screenshot-59-checking-that-both-services-run-and-start-automatically) |
 
 ## Notes
 
 - Screenshot 7 is unchanged. Screenshot 6 carries only the notification-panel redaction, with no annotations.
 - A few early troubleshooting captures from the same working session are not part of this numbered set and are not indexed.
-- Screenshot numbers 55 onward will cover the Sysmon stage.
+- Screenshots 36, 45 and 52 have short file names because their long names were shortened when the files were uploaded.
+- Screenshots 55 to 59 were taken on 30 November 2026 (the Sysmon installation). I renamed them to short names; their original names were long, chat-style descriptions like the rest.
