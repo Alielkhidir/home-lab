@@ -1,10 +1,10 @@
 # Environment Setup, Chapter 3: Building the Windows Endpoint and Connecting It to Wazuh
 
-> **Environment setup, chapter 3 of 3.** Previous: [Chapter 2, installing Wazuh](02-Wazuh-Installation-and-Dashboard-Access.md) · [Stage overview](../README.md)
+> **Environment setup, chapter 3 of 4.** Previous: [Chapter 2, installing Wazuh](02-Wazuh-Installation-and-Dashboard-Access.md) · Next: [Chapter 4, installing Sysmon](04-sysmon-installation.md) · [Environment setup overview](../README.md)
 
 This document continues [`02-Wazuh-Installation-and-Dashboard-Access.md`](02-Wazuh-Installation-and-Dashboard-Access.md). The first two documents built the Wazuh server. This one covers screenshots 38 to 54: creating a Windows 11 Enterprise virtual machine, giving it a network path to the Wazuh server, installing the Wazuh agent on it, enrolling it with the server, and saving the state of both machines with snapshots.
 
-The aim of this chapter is the first half of a full endpoint-monitoring loop: a monitored Windows endpoint that talks to a central server. The second half (Sysmon telemetry and verification of Windows events in the dashboard) is **not** part of this document and is the planned next stage of the project.
+The aim of this chapter is the first half of a full endpoint-monitoring loop: a monitored Windows endpoint that talks to a central server. The second half (Sysmon and the verification of Windows events in the dashboard) is **not** part of this document. Sysmon is installed in [chapter 4](04-sysmon-installation.md); its configuration and the verification are not done yet.
 
 As in the earlier documents, each screenshot is explained at three levels (what is visible, what is happening technically, why it matters in a SOC), and the work that happened without being captured is listed in its own section.
 
@@ -324,7 +324,7 @@ None of the following appears in these screenshots. I list it so that the docume
 6. **Resource use is high.** Two VMs with 8 GB and 4 CPUs each leave little for the host, if my reading of the 20480 MB slider limit is right.
 7. **The Windows image is an evaluation edition.** Evaluation editions are time-limited, so the endpoint will need to be rebuilt or re-evaluated at some point. I have not checked the exact expiry date.
 8. **Only the summary is evidenced.** The Agents summary shows Active (1), but not the agent's name, version, operating system, or last keep-alive.
-9. **Sysmon and event forwarding have not been done.** The agent is enrolled; Windows security telemetry is not yet verified in the dashboard.
+9. **Sysmon is installed in chapter 4, but event forwarding has not been done.** The agent is enrolled; Windows security telemetry is not yet verified in the dashboard.
 10. **The Windows VM's snapshot was at 61%** in the capture, so I do not claim it completed.
 
 ## Security notes
@@ -364,10 +364,9 @@ Screenshots 38 to 43, 53, and 54 carry no usable timestamps.
 - The dashboard shows one active agent.
 - Snapshots taken (Ubuntu: Snapshot 1; Windows: in progress at 61% in the capture).
 
-**Not started and not claimed as done:**
-- Installing Sysmon on the Windows VM.
+**Not part of chapter 3** (Sysmon is installed in [chapter 4](04-sysmon-installation.md)):
 - Configuring Sysmon to generate relevant telemetry.
 - Forwarding Windows and Sysmon events to Wazuh.
 - Verifying that Windows security events appear in the dashboard.
 
-**Next stage of the project (Stage 2, not started):** install Sysmon with a suitable configuration, make the Wazuh agent collect its event channel, generate a few test events, and confirm they appear in the dashboard. Before that, confirm that the Windows VM snapshot completed, and restrict the forwarded dashboard port on the server.
+**Next:** apply a Sysmon configuration, make the Wazuh agent collect its event channel, generate a few test events, and confirm they appear in the dashboard. Before that, confirm that the Windows VM snapshot completed, and restrict the forwarded dashboard port on the server.
