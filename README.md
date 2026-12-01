@@ -10,14 +10,14 @@ This is a real lab, documented as it was built. Authenticity matters more here t
 
 | Stage | What it covers | Status |
 |---|---|---|
-| [**1. Environment setup**](stage-01-environment-setup/README.md) | Server, SIEM install, Windows endpoint, agent enrollment, Sysmon, snapshots | **Complete** |
+| [**1. Environment setup**](environment-setup/README.md) | Server, SIEM install, Windows endpoint, agent enrollment, Sysmon, snapshots | **Complete** |
 | Later stages | More stages planned | Not started |
 
 The current architecture is in [`docs/lab-architecture.md`](docs/lab-architecture.md).
 
 ## About the screenshots
 
-Screenshots are **sanitized**: passwords, machine identifiers, MAC addresses and personal browser details are covered with solid bars. Nothing else was edited. The original captures are kept privately. See the [redaction log](stage-01-environment-setup/docs/Redaction-Log.md).
+Screenshots are **sanitized**: passwords, machine identifiers, MAC addresses and personal browser details are covered with solid bars. Nothing else was edited. The original captures are kept privately. See the [redaction log](environment-setup/docs/Redaction-Log.md).
 
 ## Scope
 
