@@ -113,7 +113,7 @@ The documented Wazuh form is `curl -sO https://packages.wazuh.com/4.14/wazuh-ins
 
 | As typed | Screenshot | Notes |
 |---|---|---|
-| `curl -s0 https://packages.wazuh.com/4.14/wazuh-install.sh` | 22 | Reads as `-s0` (digit zero) rather than `-sO`. `-0` selects HTTP/1.0, and with no `-O` or `-o` curl prints the file to the terminal instead of saving it. This reading is an inference; the glyphs are close at this resolution. |
+| `curl -s0 https://packages.wazuh.com/4.14/wazuh-install.sh` | 22 | Reads as `-s0` (digit zero) rather than `-sO`. `-0` selects HTTP/1.0, and with no `-O` or `-o` curl prints the file to the terminal instead of saving it. I'm reading it as a zero, but the characters look alike at this resolution. |
 | `curl -fl -o wazuh-install.sh https://packages.wazuh.com/4.14/wazuh-in...` | 26 | The line is cut off at the screen edge. `-f` fails on HTTP errors; `-l` is curl's FTP "list only" option (not intended); `-o` names the output file. |
 | `curl -fsSL -o wazuh-install.sh https://packages.wazuh.com/4.14/wazuh-in...` | 26 | The line is cut off. `-f` fail on HTTP errors, `-s` silent, `-S` still show errors, `-L` follow redirects, `-o` output file. This is the robust form. |
 | `curl -fLO https://packages.wazuh.com/4.14/wazuh-passwords-tool.sh` | 36 | `-f` fail on errors, `-L` follow redirects, `-O` keep the remote file name. |
@@ -144,7 +144,7 @@ The documented Wazuh form is `curl -sO https://packages.wazuh.com/4.14/wazuh-ins
 ## 6. Service management
 
 ### `sudo systemctl status ...` (screenshot 29)
-- **Command text: unclear.** The command line is not visible in the capture. The file name suggests the services `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard`, and `filebeat` with `--no-pager` and a `grep`, but the output is unfiltered, so the exact syntax is not confirmed.
+- **Command text: unclear.** The command line is not visible in the screenshot. It was a `systemctl status` check of `wazuh-manager`, `wazuh-indexer`, `wazuh-dashboard`, and `filebeat` with `--no-pager`, possibly with a `grep`, but the output is unfiltered, so the exact syntax is not confirmed.
 - **What `systemctl status` does:** Shows whether a service is loaded, enabled at boot, and running, with its start time, process ID, and resource use.
 - **Success looks like:** `enabled` and `active (running)`. Visible for the dashboard and Filebeat in screenshot 29, where the indexer and manager blocks are above the visible area. Screenshot 45 shows the manager and indexer blocks (shown in a pager, "lines 1-49"), again without the command line.
 
@@ -186,7 +186,7 @@ These run in Windows PowerShell on the `win-endpoint` VM.
 - **Success looks like:** No output (quiet mode). The proof is that the `Wazuh` service can be started next, and that the dashboard later shows the agent. Administrator rights are required.
 
 ### `NET START Wazuh` (screenshots 51, 52)
-- **What it does:** Starts the Windows service named `Wazuh` (the agent).
+- **What it does:** Starts the Wazuh agent service (display name `Wazuh`, service name `WazuhSvc`).
 - **Why here:** The wizard asks for an explicit start after installation.
 - **Success looks like:** "The Wazuh service is starting." followed by "The Wazuh service was started successfully."
 
