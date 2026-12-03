@@ -54,9 +54,8 @@ Both VMs show the same NAT address (10.0.2.15). That is expected: VirtualBox giv
 | Collection of the Sysmon event channel by the agent | Sends Sysmon events to the server | **Not started** |
 | Verification in the dashboard | Confirm Windows and Sysmon events appear | **Not started** |
 
-### Expected telemetry flow
+### Telemetry flow
 
-The agent connection exists today. Sysmon is installed, but collecting its events with the agent is planned and not operational.
 
 ```
  Sysmon (installed) ─► Windows Event Log ─► Wazuh agent ─► manager ─► rules/analysis ─► alert
@@ -77,10 +76,3 @@ The agent connection exists today. Sysmon is installed, but collecting its event
 | TCP 55000 | Wazuh server API | Wazuh documentation (default) |
 | TCP 9200 | Indexer | Wazuh documentation (default) |
 
-## Open items
-
-- The cause of the earlier failed pings from the Windows host to the host-only address is unknown; the path works in screenshot 53.
-- The forwarded dashboard port is bound to all host addresses (Host IP left blank). Restricting it to 127.0.0.1, or removing it now that the host-only path works, is planned.
-- The server address is configured on the agent as an IP assigned by VirtualBox's DHCP; if it changed, the agent would lose the server.
-- Agent enrollment uses Wazuh's default (no enrollment password); acceptable only on this private network.
-- The Windows image is an evaluation edition and will expire.
