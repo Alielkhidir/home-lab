@@ -2,7 +2,7 @@
 
 ![Stage 1](https://img.shields.io/badge/Stage_1-complete-2ea043)
 
-A home lab for practicing detection and response, built and documented step by step. Every step has a sanitized, annotated screenshot, and the write-ups say plainly what went wrong and what was not captured.
+A home lab for practicing detection and response, built and documented step by step. Every step has a sanitized, annotated screenshot, and the write-ups say plainly what went wrong.
 
 This is a real lab, documented as it was built. Authenticity matters more here than polish.
 
