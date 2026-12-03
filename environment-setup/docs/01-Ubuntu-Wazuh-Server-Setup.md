@@ -12,7 +12,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 1: VirtualBox Manager start page
 
-![VirtualBox Manager start page](../screenshots/1-_Vbox_UI.PNG)
+![VirtualBox Manager start page](../screenshots/1.png)
 
 **What it shows.** VirtualBox Manager on the Windows host, with no VMs yet. VirtualBox runs ordinary guests on top of the host using the CPU's virtualization support. The notification panel was covered because it was stale and unrelated.
 
@@ -22,7 +22,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 2: Naming the VM and choosing the installation ISO
 
-![New VM wizard, name and ISO](../screenshots/2-_choosing_ubuntu_iso_file_amd_naming_vm.PNG)
+![New VM wizard, name and ISO](../screenshots/2.png)
 
 **What it shows.** The VM is named `Ubuntu Server`, and the ISO is `ubuntu-26.04.1-live-server-amd64.iso`. The OS Version reads "Ubuntu 25.04" although the ISO is 26.04.1; that is only VirtualBox's closest match and has no effect on what gets installed. **Proceed with Unattended Installation** is checked, so VirtualBox answers the installer's questions itself.
 
@@ -32,7 +32,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 3: Unattended installation account settings
 
-![Unattended install settings](../screenshots/3-_setting_host_name_and_password.PNG)
+![Unattended install settings](../screenshots/3.png)
 
 **What it shows.** User `vboxuser` (password covered) and a host name that reads `Ubuntuerver`, **a typo** for "Ubuntu Server". **Install Guest Additions** is unchecked, because a server used through a text console doesn't need a shared clipboard or display resizing.
 
@@ -42,7 +42,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 4: Memory and CPU allocation
 
-![Virtual hardware page](../screenshots/4-_giving_ram_and_cpu.PNG)
+![Virtual hardware page](../screenshots/4.png)
 
 **What it shows.** 2048 MB of memory, 2 CPUs, and **Use EFI** unchecked, so the VM gets a traditional BIOS.
 
@@ -52,7 +52,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 5: Virtual hard disk
 
-![Virtual hard disk page](../screenshots/5-_setting_up_disk_configurations.PNG)
+![Virtual hard disk page](../screenshots/5.png)
 
 **What it shows.** A new 50.73 GB VDI disk on the D: drive, **not** pre-allocated, so the file starts small and grows as the guest writes.
 
@@ -64,7 +64,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 6: The VM is created and powering up
 
-![VM powering up](../screenshots/6-_ubuntu_vm_is_done_and_will_start_setting_up_now.PNG)
+![VM powering up](../screenshots/6.png)
 
 **What it shows.** `Ubuntu Server` is **Powered Off**, with no snapshots, and a "Powering VM up" notification. The automatic Ubuntu installation ran before this point and isn't captured, so I treat screenshots 6 to 8 as a restart after it finished.
 
@@ -74,7 +74,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 7: Boot messages on the console
 
-![Boot log](../screenshots/7-_ubuntu_is_booting_and_launching_now_for_the_first_time.PNG)
+![Boot log](../screenshots/7.png)
 
 **What it shows.** The boot log, with a green `[ OK ]` for each service that started, including `netplan-configure` (applies the network settings) and `ufw` (the firewall service started, but this doesn't show whether it has any rules). The status bar shows **Right Ctrl**, the key that releases the mouse and keyboard from the VM.
 
@@ -84,7 +84,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 8: First login on the console
 
-![First login](../screenshots/8-_ubuntu_ready_launched.PNG)
+![First login](../screenshots/8.png)
 
 **What it shows.** A login as `ubuntu` on Ubuntu 26.04.1 LTS, kernel 7.0.0-44-generic, stamped Fri Nov 27 07:36:57 PM UTC 2026. It reports 7.1% of 49.63 GB used, 14% memory, no swap, the address **10.0.2.15** on `enp0s3` (the NAT network's default), and "51 updates can be applied immediately".
 
@@ -96,7 +96,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 9: Refreshing the package index
 
-![apt update](../screenshots/9-_checking_for_system_updates.PNG)
+![apt update](../screenshots/9.png)
 
 **Command shown:** `sudo apt update`
 
@@ -108,11 +108,11 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 10: Starting the upgrade
 
-![apt upgrade command](../screenshots/10-_applying_updaes_by_the_command_sudo_apt_upgrade.PNG)
+![apt upgrade command](../screenshots/10.png)
 
 **Command shown:** `sudo apt upgrade -y`
 
-**What it shows.** The next command, typed but not yet run (the file name omits `-y`, but the screenshot shows it). `apt upgrade` installs newer versions of installed packages and removes nothing. `-y` answers "yes" automatically, so the changes aren't reviewed first.
+**What it shows.** The next command, typed but not yet run. `apt upgrade` installs newer versions of installed packages and removes nothing. `-y` answers "yes" automatically, so the changes aren't reviewed first.
 
 **Why it matters.** Patch management: refresh, review the count, then apply. Unreviewed automated changes on production should be a deliberate choice.
 
@@ -120,7 +120,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 11: Upgrade in progress
 
-![Upgrade progress](../screenshots/11-_upgrading_process_running.PNG)
+![Upgrade progress](../screenshots/11.png)
 
 **What it shows.** The upgrade at 99%, configuring packages such as `systemd-resolved`, `snapd`, `netplan.io` and `ubuntu-pro-client`, then regenerating the boot image. A line about adding a boot entry for UEFI firmware settings looks like UEFI boot, but it is only a GRUB menu entry: "Use EFI" is unchecked (screenshot 4), and the VM settings in chapter 2 (screenshot 24) show a BIOS-only boot order.
 
@@ -132,7 +132,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 12: Identity, release, and interfaces
 
-![hostnamectl, lsb_release, ip](../screenshots/12-_checking_details_with_the_command_hostnamectl_and_lsb-release_-a_and_ip_-br_a.PNG)
+![hostnamectl, lsb_release, ip](../screenshots/12.png)
 
 **Commands shown:** `hostnamectl`, `lsb_release -a`, `ip -br a`
 
@@ -144,11 +144,11 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 13: Resource check with chained commands
 
-![Chained resource commands](../screenshots/13-_using_nproc_free_-h_df_-h_commands.PNG)
+![Chained resource commands](../screenshots/13.png)
 
 **Command shown:** `nproc | free -h | df -h`
 
-**What it shows.** Only a disk table: the 50 GB root disk has 3.5 GB used and 44 GB free. **My mistake:** a pipe `|` feeds one command's output into the next, and `nproc` and `free -h` ignore input, so only `df -h` printed. Separating the commands with `;` would have shown all three. This capture shows no CPU or memory figures, and chapter 2 (screenshot 22) confirms 1.6 GiB.
+**What it shows.** Only a disk table: the 50 GB root disk has 3.5 GB used and 44 GB free. **My mistake:** a pipe `|` feeds one command's output into the next, and `nproc` and `free -h` ignore input, so only `df -h` printed. Separating the commands with `;` would have shown all three. This screenshot shows no CPU or memory figures, and chapter 2 (screenshot 22) confirms 1.6 GiB.
 
 **Why it matters.** Misreading a command chain leads to wrong conclusions, so the mistake stays in.
 
@@ -156,7 +156,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 14: Time synchronisation, then shutdown
 
-![timedatectl and shutdown](../screenshots/14-_command_timedatectl_then_shutdown_to_configure_VM_networking_-_i_forgot__now__firstly_then_fix_it.PNG)
+![timedatectl and shutdown](../screenshots/14.png)
 
 **Commands shown:** `timedatectl`, `shutdown`, `shutdown now`
 
@@ -170,7 +170,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 15: Back in VirtualBox Manager, opening Settings
 
-![VirtualBox Manager, VM powered off](../screenshots/15-_back_to_vbox_-_right_click_on_the_machine_then_settings.PNG)
+![VirtualBox Manager, VM powered off](../screenshots/15.png)
 
 **What it shows.** The VM, now named `ubuntu`, is **Powered Off**, and the **Settings** button is highlighted. It was `Ubuntu Server` in screenshot 6; I renamed it in between and didn't capture how.
 
@@ -180,7 +180,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 16: Adapter 1, NAT
 
-![Adapter 1 settings](../screenshots/16-_in_settings_we_go_to_network_and_the_adapter_1_settings_should_be_like_this.PNG)
+![Adapter 1 settings](../screenshots/16.png)
 
 **What it shows.** Adapter 1 is attached to **NAT**, with the MAC covered. NAT makes VirtualBox act as a small home router: the VM gets a private address (10.0.2.15) and internet access, while connections into it are blocked unless a port forward allows them.
 
@@ -190,7 +190,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 17: Adapter 2, Host-only
 
-![Adapter 2 settings](../screenshots/17-_adapter_2_setting_should_be_like_this_-_i_did_that_in_the_adapter2_tap_next_to_adapter_1_tab.PNG)
+![Adapter 2 settings](../screenshots/17.png)
 
 **What it shows.** Adapter 2 is attached to **Host-only Adapter**, with promiscuous mode on **Deny** (only traffic addressed to the VM is received). A host-only network is a private virtual network between the VMs and the host, with no internet route.
 
@@ -200,7 +200,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 18: Booting again and verifying the interfaces
 
-![ip -br a with two interfaces](../screenshots/18-_launching_the_ubuntu_machine_again_to_check_for_the_updated_network_settings_by_the_command_ip_-br_a.PNG)
+![ip -br a with two interfaces](../screenshots/18.png)
 
 **Command shown:** `ip -br a`
 
@@ -212,7 +212,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 19: Testing outbound connectivity
 
-![ping to 8.8.8.8](../screenshots/19-_checking_connectivity_bu_ping_command.PNG)
+![ping to 8.8.8.8](../screenshots/19.png)
 
 **Command shown:** `ping -c 4 8.8.8.8`
 
@@ -224,7 +224,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 
 ### Screenshot 20: Reading the routing table
 
-![ip route](../screenshots/20-_verifying_network_routing.PNG)
+![ip route](../screenshots/20.png)
 
 **Command shown:** `ip route`
 
@@ -235,7 +235,7 @@ Screenshots 1 to 20: building the Ubuntu Server VM that will host Wazuh, with tw
 - `10.0.2.2 dev enp0s3`: the NAT gateway.
 - `192.168.56.0/24 dev enp0s8`: the host-only network, with no default route.
 
-A fifth route, learned from DHCP, was covered because it appears to belong to my real network (an unverified inference). More specific routes win, and everything else uses the default.
+A fifth route, learned from DHCP, was covered because it appears to belong to my real network (I haven't verified that). More specific routes win, and everything else uses the default.
 
 **Why it matters.** This is a compact map of the lab's data paths: internet traffic leaves through NAT, and lab traffic stays on the host-only network. Unexpected routes or traffic through the wrong interface are things a SOC analyst learns to notice.
 
