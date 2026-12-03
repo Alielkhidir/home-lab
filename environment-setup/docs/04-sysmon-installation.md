@@ -12,9 +12,9 @@ Screenshots 55 to 59: finding Microsoft's Sysmon download, installing it, and ch
 
 ### Screenshot 55: Searching for the official Sysmon page
 
-![Screenshot 55](../screenshots/55-_search-sysmon-microsoft-learn.png)
+![Screenshot 55](../screenshots/55.png)
 
-**What it shows.** Edge inside the `win-endpoint` VM, with a Bing search for "microsoft sysmon install" and a Microsoft Learn result at `learn.microsoft.com › en-us › sysinternals › downloads › sysmon`. A third tab is already open, so the result had been clicked before this capture. The clock reads 12:03 AM on 11/30/2026.
+**What it shows.** Edge inside the `win-endpoint` VM, with a Bing search for "microsoft sysmon install" and a Microsoft Learn result at `learn.microsoft.com › en-us › sysinternals › downloads › sysmon`. A third tab is already open, so the result had been clicked before this screenshot. The clock reads 12:03 AM on 11/30/2026.
 
 **Why it matters.** Sysmon runs with high privileges, so its source matters, and search results can include imitation download sites. Checking that the address is `learn.microsoft.com` first is the same habit an analyst applies to any tool or file.
 
@@ -22,9 +22,9 @@ Screenshots 55 to 59: finding Microsoft's Sysmon download, installing it, and ch
 
 ### Screenshot 56: The Microsoft Learn download page
 
-![Screenshot 56](../screenshots/56_-sysmon-download-page.png)
+![Screenshot 56](../screenshots/56.png)
 
-**What it shows.** The Learn page for Sysmon, by Mark Russinovich and Thomas Garnier, published September 10, 2026, with a **Download Sysmon (2.8 MB)** link and a separate Linux link on GitHub that I don't use. The download itself isn't captured. My file name for the next screenshot says it was a zip archive.
+**What it shows.** The Learn page for Sysmon, by Mark Russinovich and Thomas Garnier, published September 10, 2026, with a **Download Sysmon (2.8 MB)** link and a separate Linux link on GitHub that I don't use. The download itself isn't captured. The file I downloaded was a zip archive.
 
 **Why it matters.** The address bar, the Sysinternals menu and the authors all point to Microsoft. I didn't compare a checksum, so the evidence for the file's authenticity is its source, not a verified hash.
 
@@ -32,7 +32,7 @@ Screenshots 55 to 59: finding Microsoft's Sysmon download, installing it, and ch
 
 ### Screenshot 57: The Sysmon folder on the C: drive
 
-![Screenshot 57](../screenshots/57_-extract-to-c-sysmon.png)
+![Screenshot 57](../screenshots/57.png)
 
 **What it shows.** File Explorer at the root of `C:\`, with a new `Sysmon` folder (modified 11/30/2026 12:06 AM). I extracted the archive directly under `C:\`, which gives a short path that is easy to type. The extraction itself isn't captured.
 
@@ -44,7 +44,7 @@ Screenshots 55 to 59: finding Microsoft's Sysmon download, installing it, and ch
 
 ### Screenshot 58: Installing Sysmon from an elevated PowerShell
 
-![Screenshot 58](../screenshots/58_-install-sysmon-powershell.png)
+![Screenshot 58](../screenshots/58.png)
 
 **Commands shown:** `cd C:\ Sysmon` (fails), `cd C:\Sysmon`, `.\Sysmon64.exe -accepteula -i`
 
@@ -56,6 +56,6 @@ Screenshots 55 to 59: finding Microsoft's Sysmon download, installing it, and ch
 
 ### Screenshot 59: Checking that both services run and start automatically
 
-![Screenshot 59](../screenshots/59_-verify-services-running.png)
+![Screenshot 59](../screenshots/59.png)
 
 **Commands shown:** `Get-CimInstance Win32_Service -Filter
