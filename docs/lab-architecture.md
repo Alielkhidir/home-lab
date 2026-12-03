@@ -13,9 +13,9 @@ This document describes the lab as it exists after the environment setup (chapte
 | Port forward | Host TCP 8443 to guest TCP 443 on the server's NAT adapter | Screenshots 31, 32, 33 |
 | `win-endpoint` VM | Windows 11 Enterprise Evaluation, UEFI, 8192 MB RAM, 4 vCPUs, 80 GB dynamic disk | Screenshots 38 to 42, 44 |
 | Windows adapters | `Ethernet` NAT 10.0.2.15 (gateway 10.0.2.2); `Ethernet 2` host-only 192.168.56.103 (no gateway) | Screenshots 43, 44 |
-| Wazuh agent | Version 4.14.11, agent name `win-endpoint-agent`, manager address 192.168.56.102, service `Wazuh` started | Screenshots 49, 52 |
+| Wazuh agent | Version 4.14.11, agent name `win-endpoint-agent`, manager address 192.168.56.102, service `WazuhSvc` started | Screenshots 49, 52 |
 | Agent connection | One active agent, none disconnected | Screenshot 53 |
-| Snapshots | `ubuntu` has Snapshot 1; `win-endpoint` snapshot was at 61% in the capture | Screenshot 54 |
+| Snapshots | `ubuntu` has Snapshot 1; `win-endpoint` snapshot was at 61% in the screenshot | Screenshot 54 |
 | Sysmon | Version 15.22 installed on `win-endpoint` with default settings (no configuration file); `SysmonDrv` and `Sysmon64` started; `Sysmon64` set to start automatically | Environment setup chapter 4, screenshots 58 and 59 |
 
 Both VMs show the same NAT address (10.0.2.15). That is expected: VirtualBox gives each VM its own isolated NAT network, so the NAT adapters cannot reach each other. VM-to-VM traffic uses the host-only network.
