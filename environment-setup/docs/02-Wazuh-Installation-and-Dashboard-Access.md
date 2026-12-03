@@ -12,7 +12,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 21: Opening the Devices menu to add Guest Additions
 
-![Screenshot 21](../screenshots/21-_now_for_easier_use_we_want_to_enable_compy_to_clipboard_so_we_go_to_devices_then_insert_guest_additions_cd_image.PNG)
+![Screenshot 21](../screenshots/21.png)
 
 **What it shows.** The VM window's menu bar with **Devices** highlighted. I used it to insert the Guest Additions CD and enable a shared clipboard, so I could paste long commands instead of retyping them. The later steps are not captured, so I don't claim the clipboard works.
 
@@ -22,7 +22,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 22: Checking resources and the first download command
 
-![Screenshot 22](../screenshots/22-_checking_recourses_and_then_installing_wazuh.PNG)
+![Screenshot 22](../screenshots/22.png)
 
 **Commands shown:** `free -h`, `nproc`, `df -h /`, `sudo apt install curl`, `curl -s0 https://packages.wazuh.com/4.14/wazuh-install.sh`
 
@@ -34,7 +34,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 23: Running the installer
 
-![Screenshot 23](../screenshots/23-_running_the_command_sudo_bash_wazuh-install_sh_-a.PNG)
+![Screenshot 23](../screenshots/23.png)
 
 **Command shown:** `sudo bash ./wazuh-install.sh -a`
 
@@ -48,7 +48,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 24: Memory raised to 8 GB
 
-![Screenshot 24](../screenshots/24-_editing_the_resourses_of_the_ubuntu_vm_to_match_wazuh_recomendations_in_the_vbox_settings.PNG)
+![Screenshot 24](../screenshots/24.png)
 
 **What it shows.** VM Settings: memory raised from 2048 to **8192 MB**, matching Wazuh's quickstart for up to 25 agents (4 vCPUs, 8 GiB of RAM, 50 GB). The same page shows UEFI unticked and a "BIOS only" boot order, which settles the open question from chapter 1: the VM boots in BIOS mode.
 
@@ -58,7 +58,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 25: CPUs raised to four
 
-![Screenshot 25](../screenshots/25-_editing_the_resourses_of_the_ubuntu_vm_to_match_wazuh_recomendations_in_the_vbox_settings.PNG)
+![Screenshot 25](../screenshots/25.png)
 
 **What it shows.** The Processor tab: CPUs raised to **4**, with a 100% cap.
 
@@ -70,7 +70,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 26: Troubleshooting the download and starting the installer
 
-![Screenshot 26](../screenshots/26-_wazuh_was_still_unable_to_be_unstaled_so_i_did_this_to_fix_the_problem.PNG)
+![Screenshot 26](../screenshots/26.png)
 
 **Commands shown:** `curl -I`, `curl -fl -o`, `ls -lh`, `pwd`, `ls -la`, `curl -fsSL -o`, `head -n 1`, `sudo bash ./wazuh-install.sh -a`
 
@@ -87,7 +87,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 27: The installation begins
 
-![Screenshot 27](../screenshots/27-_here_the_installation_begin_after_fixing_the_problem.PNG)
+![Screenshot 27](../screenshots/27.png)
 
 **What it shows.** The installer starts at 22:54 (Wazuh 4.14.11, logging to `/var/log/wazuh-install.log`). It checks the hardware, adds the Wazuh repository, creates a private certificate authority with a certificate for each component, and starts with the indexer. It announces the web interface on port 443, which is why the forwarding rule in screenshot 32 targets guest port 443.
 
@@ -97,7 +97,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 28: The installation finishes
 
-![Screenshot 28](../screenshots/28-_finish_installing_wazuh.PNG)
+![Screenshot 28](../screenshots/28.png)
 
 **What it shows.** The log finishing at **23:28:05**, about 34 minutes after the start. The indexer, manager, Filebeat and dashboard installed and started in that order. The summary prints the `admin` password once (covered).
 
@@ -109,7 +109,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 29: Service status
 
-![Screenshot 29](../screenshots/29-_using_sudo_systemctl_status_wazuh-manager_wazuh-indexer_wazuh-dashboard_filebeat_--no-pager_grep_to_check_wazuh_status.PNG)
+![Screenshot 29](../screenshots/29.png)
 
 **What it shows.** `systemctl status` for the Wazuh services. The dashboard and Filebeat are **enabled** and **active (running)**. The indexer and manager blocks are scrolled out of view, so for them the evidence is the installer log in screenshot 28.
 
@@ -119,7 +119,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 30: Starting Wazuh at boot
 
-![Screenshot 30](../screenshots/30-_making_the_wazuh_system_start_whenever_I_boot_my_VM.PNG)
+![Screenshot 30](../screenshots/30.png)
 
 **Command shown:** `sudo systemctl enable wazuh-indexer wazuh-manager filebeat wazuh-dashboard`
 
@@ -133,7 +133,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 31: Opening the port-forwarding settings
 
-![Screenshot 31](../screenshots/31-_adding_port_forwarding_rules_so_connections_are_stablished_successfully.PNG)
+![Screenshot 31](../screenshots/31.png)
 
 **What it shows.** Network settings, Adapter 1 (NAT), with the **Port Forwarding** button. A ping from Windows to the VM's host-only address had failed, so I used port forwarding instead.
 
@@ -143,7 +143,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 32: The forwarding rule
 
-![Screenshot 32](../screenshots/32-_this_rule_enables_me_to_open_the_wazuh_dashboard_in_my_browser.PNG)
+![Screenshot 32](../screenshots/32.png)
 
 **What it shows.** One rule: TCP, host port **8443** to guest port **443**, with the host IP blank.
 
@@ -153,7 +153,7 @@ Screenshots 21 to 37: resizing the VM, installing Wazuh, checking its services, 
 
 ### Screenshot 33: The dashboard login page
 
-![Screenshot 33](../screenshots/33-_now_wazuh_dashboard_is_launched_in_my_basic_browser_not_my_vms_using_port_forwarding_instead_of__host-only_route.PNG)
+![Screenshot 33](../screenshots/33.png)
 
 **What it shows.** The login page at `localhost:8443` in my Windows browser, with **Not Secure** in the address bar. That comes from the self-signed certificate, and the traffic is still encrypted. The path is:
 
@@ -169,7 +169,7 @@ Windows browser ──► localhost:8443 ──► VirtualBox NAT rule ──►
 
 ### Screenshot 34: The Reset password dialog
 
-![Screenshot 34](../screenshots/34-_now_reseting_the_wazuh_password_that_it_gave_to_me_to_a_one_I_can_easly_use.PNG)
+![Screenshot 34](../screenshots/34.png)
 
 **What it shows.** The dashboard's "Reset password for admin" dialog and its policy: 8 or more characters with an uppercase letter, a lowercase letter, a digit and a symbol. The Overview behind it shows no agents yet.
 
@@ -179,7 +179,7 @@ Windows browser ──► localhost:8443 ──► VirtualBox NAT rule ──►
 
 ### Screenshot 35: "Resource 'admin' is reserved"
 
-![Screenshot 35](../screenshots/35-_an_errorn_accures_I_acn_t_change_the_password_through_the_browser_so_I_need_to_change_it_throuhg_wazuh_server_terminal.PNG)
+![Screenshot 35](../screenshots/35.png)
 
 **What it shows.** The reset fails with `{"status":"FORBIDDEN","message":"Resource 'admin' is reserved."}`. The indexer makes built-in accounts read-only through the dashboard, so the password has to be changed on the server.
 
@@ -189,7 +189,7 @@ Windows browser ──► localhost:8443 ──► VirtualBox NAT rule ──►
 
 ### Screenshot 36: Downloading the password tool
 
-![Screenshot 36](../screenshots/36-_CH~1.PNG)
+![Screenshot 36](../screenshots/36.png)
 
 **Commands shown:** `curl -fLO https://packages.wazuh.com/4.14/wazuh-passwords-tool.sh`, `sudo bash wazuh-passwords-tool.sh -u admin -p '<password>'`
 
@@ -201,7 +201,7 @@ Windows browser ──► localhost:8443 ──► VirtualBox NAT rule ──►
 
 ### Screenshot 37: Password changed successfully
 
-![Screenshot 37](../screenshots/37-_password_changes_successfully.PNG)
+![Screenshot 37](../screenshots/37.png)
 
 **What it shows.** The tool first rejects a password (8 to 64 characters, upper and lower case, a digit and one of `.*+?-`), then accepts the second one. It updates the internal users, backs up the old file, updates Filebeat's keystore, and warns that other components may need the new password.
 
