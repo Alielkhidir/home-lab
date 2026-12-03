@@ -26,21 +26,19 @@ This folder builds the lab's foundation: a Wazuh server, a Windows endpoint with
 Reference material:
 
 - [Command reference](docs/Command-Reference.md): every identifiable command, with flags, purpose, and what success looks like.
-- [Screenshot index](docs/Screenshot-Index.md): all screenshots with links to the sections that explain them.
 - [Redaction log](docs/Redaction-Log.md): what was covered before publishing, and why.
-- [QC report](docs/QC-Report.md): checks performed on screenshots 1-54, problems found and fixed, and what could not be verified.
 - [Lab architecture](../docs/lab-architecture.md): what is built, what is planned, and the telemetry flow.
 
 ## In four screenshots
 
 <table>
 <tr>
-<td><img src="screenshots/28-_finish_installing_wazuh.PNG" alt="Wazuh installation finished" width="100%"><br><sub><b>Install complete.</b> The installation assistant finishes all four components in about 34 minutes (screenshot 28; the generated password is redacted).</sub></td>
-<td><img src="screenshots/44-_now_checking_our_configuration_on_both_vms_and_they_appear_to_be_different_while_they_should_be_the_same.PNG" alt="ipconfig on Windows next to the Ubuntu interfaces" width="100%"><br><sub><b>Two VMs, one private network.</b> Both machines on the same host-only subnet (screenshot 44).</sub></td>
+<td><img src="screenshots/28.png" alt="Wazuh installation finished" width="100%"><br><sub><b>Install complete.</b> The installation assistant finishes all four components in about 34 minutes (screenshot 28; the generated password is redacted).</sub></td>
+<td><img src="screenshots/44.png" alt="ipconfig on Windows next to the Ubuntu interfaces" width="100%"><br><sub><b>Two VMs, one private network.</b> Both machines on the same host-only subnet (screenshot 44).</sub></td>
 </tr>
 <tr>
-<td><img src="screenshots/45-NOW_1.PNG" alt="Dashboard before enrollment" width="100%"><br><sub><b>Before:</b> "This instance has no agents registered" (screenshot 45).</sub></td>
-<td><img src="screenshots/53-_here_is_the_dashboard_in_my_host_main_system_showing_the_agent_is_installed_well.PNG" alt="Agents summary with one active agent" width="100%"><br><sub><b>After:</b> one active agent, none disconnected (screenshot 53).</sub></td>
+<td><img src="screenshots/45.png" alt="Dashboard before enrollment" width="100%"><br><sub><b>Before:</b> "This instance has no agents registered" (screenshot 45).</sub></td>
+<td><img src="screenshots/53.png" alt="Agents summary with one active agent" width="100%"><br><sub><b>After:</b> one active agent, none disconnected (screenshot 53).</sub></td>
 </tr>
 </table>
 
